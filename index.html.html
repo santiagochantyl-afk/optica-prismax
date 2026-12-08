@@ -88,6 +88,8 @@ header nav{flex:1;justify-content:center;gap:34px}header nav a{font-weight:500;f
 .icons button,.icons a{position:relative;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:50%}
 .icons button:hover,.icons a:hover,.icons .on{color:var(--gold)}
 .icons svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header{transition:transform .35s ease}header.hide{transform:translateY(-110%)}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 .badge{display:none;position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--gold2);color:#1C1C1C;font:500 11px/18px Jost;text-align:center}
 .wrap.hero{display:block;position:relative;max-width:none;padding:0;min-height:min(80vh,700px);overflow:hidden}
 .wrap.hero>div:first-child{position:relative;z-index:2;max-width:680px;padding:clamp(56px,10vw,140px) 4vw}
@@ -118,6 +120,31 @@ header{background:linear-gradient(rgba(247,244,239,.38),rgba(247,244,239,.38)),v
 .trybox h2{color:var(--ink)}.trybox p{color:var(--ink2)}.trybox .eyebrow{color:var(--ink2)!important}
 .trybox .btn{background:var(--ink);border-color:var(--ink);color:var(--bg)}.trybox .btn:hover{background:var(--gold);border-color:var(--gold);color:#1C1C1C}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:linear-gradient(rgba(21,20,18,.82),rgba(21,20,18,.82)),var(--marble) center 30%/cover no-repeat}:root:not([data-theme="light"]) .trybox{background:linear-gradient(rgba(21,20,18,.8),rgba(21,20,18,.8)),var(--marble) center/cover no-repeat}}
+.trust{background:#1C1C1C;border-top:3px solid #B08A1E;padding:52px 0 56px;color:#F7F4EF}
+.trust .wrap{display:block}.trust .th{color:#F7F4EF;font-size:clamp(28px,3.4vw,42px)}.trust .rule{margin-bottom:34px}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tc{background:#262421;border:1px solid #3A362F;border-radius:2px;padding:28px 22px;text-align:center;transition:.25s}
+.tc:hover{transform:translateY(-5px);border-color:#B08A1E}
+.ti{width:60px;height:60px;border-radius:50%;border:1px solid #B08A1E;background:rgba(176,138,30,.14);display:grid;place-items:center;margin:0 auto 16px}
+.ti svg{width:28px;height:28px;fill:none;stroke:#E3C877;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tc h3{color:#F7F4EF;font-size:24px;margin-bottom:6px}.tc p{color:#CFC7B8;font-size:15px;line-height:1.5}
+@media(max-width:860px){.tg{grid-template-columns:1fr 1fr;gap:12px}.tc{padding:20px 12px}.tc h3{font-size:20px}.tc p{font-size:14px}.ti{width:52px;height:52px}}
+.stsec{background:#1C1C1C;color:#F7F4EF;border-top:3px solid #B08A1E}.stsec h2{color:#F7F4EF}
+.nodes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:110px;align-items:center;justify-items:center;margin-bottom:6px}
+.nodes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nodes path{fill:none;stroke:#E3C877;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 12;animation:trail 1.6s linear infinite}
+@keyframes trail{to{stroke-dashoffset:-26}}
+.nodes span,.sn{position:relative;z-index:2;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E3C877,#B08A1E);color:#1C1C1C;font:600 32px 'Cormorant Garamond',serif;box-shadow:0 0 0 8px rgba(176,138,30,.22)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr)}
+.sc{margin:0 12px;background:#262421;border:1px solid #3A362F;border-radius:2px;padding:28px 24px;text-align:center;transition:.25s;position:relative}
+.sc:hover{transform:translateY(-5px);border-color:#B08A1E}
+.sc h3{color:#F7F4EF;font-size:26px;margin-bottom:8px}.sc p{color:#CFC7B8;font-size:16px}
+.sn{display:none}
+@media(prefers-reduced-motion:reduce){.nodes path{animation:none}}
+@media(max-width:860px){.nodes{display:none}.sg{grid-template-columns:1fr;gap:20px;padding-left:44px;position:relative}
+.sg::before{content:"";position:absolute;left:22px;top:24px;bottom:24px;border-left:3px dotted #E3C877}
+.sc{margin:0;text-align:left;padding:20px 18px 20px 24px}.sc .ti{margin:0 0 12px}
+.sn{display:grid;position:absolute;left:-44px;top:18px;width:44px;height:44px;font-size:24px;box-shadow:0 0 0 5px #1C1C1C}}
 </style>
 </head>
 <body>
@@ -139,10 +166,7 @@ header{background:linear-gradient(rgba(247,244,239,.38),rgba(247,244,239,.38)),v
 <div class="photo" id="heroPh"><!-- Reemplazar por foto profesional --></div>
 </div>
 
-<div class="trust"><div class="wrap">
-<div><b>Examen visual</b><span>Gratis con tus lentes</span></div><div><b>Garantía</b><span>[X MESES]</span></div>
-<div><b>Asesoría personal</b><span>Te ayudamos a elegir</span></div><div><b>WhatsApp</b><span>Respuesta inmediata</span></div></div></div>
-
+<div class="trust"><div class="wrap"><h2 class="th">Tu visión, en buenas manos</h2><div class="rule"></div><div class="tg"><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Examen visual</h3><p>Gratis con tus lentes</p></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.700-1-8-4.500-8-9V6l8-3z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></div><h3>Garantía</h3><p>[X MESES]</p></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4h5v4.500h-2l-1.500 1.500V8.500H16z"/></svg></div><h3>Asesoría personal</h3><p>Te ayudamos a elegir tu montura</p></div><div class="tc"><div class="ti"><svg viewBox="0 0 24 24"><path d="M3 21l1.600-4.700A9 9 0 1 1 8 19.500L3 21z"/><path d="M9 9.500c.5 2.500 2.500 4.500 5 5l1.200-1.200-1.800-1-.8.700c-.8-.4-1.500-1.100-1.900-1.900l.7-.8-1-1.800L9 9.500z"/></svg></div><h3>WhatsApp</h3><p>Respuesta inmediata</p></div></div></div></div>
 <div class="trybox"><div class="wrap"><div class="eyebrow" style="color:var(--gold2)">Nuevo</div><h2>Prueba tus nuevos lentes</h2><div class="rule"></div><p>Actívate la cámara y mira cómo te quedan nuestros modelos, sin salir de casa.</p><button class="btn try" data-p="0">Probar en cámara</button></div></div>
 <section><div class="wrap"><h2>Nuestras colecciones</h2><div class="rule"></div>
 <div class="cats">
@@ -154,10 +178,7 @@ header{background:linear-gradient(rgba(247,244,239,.38),rgba(247,244,239,.38)),v
 <section class="alt" id="catalogo"><div class="wrap"><h2>Catálogo</h2><div class="rule"></div>
 <div class="tools"><input id="srch" type="search" placeholder="Buscar modelo, marca o color…"><select id="sort" aria-label="Ordenar"><option value="">Ordenar</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select></div><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div></section>
 
-<section id="nosotros"><div class="wrap"><h2>Cómo comprar</h2><div class="rule"></div>
-<div class="steps"><div><b>1</b><h3>Elige tu modelo</h3><p>Explora el catálogo con calma.</p></div>
-<div><b>2</b><h3>Escríbenos</h3><p>Un toque y el mensaje ya va listo.</p></div>
-<div><b>3</b><h3>Te asesoramos</h3><p>Confirmamos disponibilidad y lo preparamos.</p></div></div></div></section>
+<section id="nosotros" class="stsec"><div class="wrap"><h2>Cómo comprar</h2><div class="rule"></div><div class="nodes"><svg viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M167 55C270-5 395 115 500 55S730-5 833 55" vector-effect="non-scaling-stroke"/></svg><span>1</span><span>2</span><span>3</span></div><div class="sg"><div class="sc"><span class="sn">1</span><div class="ti"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="14" r="3.500"/><circle cx="17.500" cy="14" r="3.500"/><path d="M10 14h4M3 14l1.500-6M21 14l-1.500-6"/></svg></div><h3>Elige tu modelo</h3><p>Con nuestra gran variedad es imposible que no encuentres tu modelo perfecto.</p></div><div class="sc"><span class="sn">2</span><div class="ti"><svg viewBox="0 0 24 24"><path d="M3 21l1.600-4.700A9 9 0 1 1 8 19.500L3 21z"/><path d="M9 9.500c.5 2.500 2.500 4.500 5 5l1.200-1.200-1.800-1-.8.700c-.8-.4-1.500-1.100-1.900-1.900l.7-.8-1-1.800L9 9.500z"/></svg></div><h3>Haz clic y escríbenos</h3><p>Haz clic en cualquiera de las opciones y te llevamos directo a WhatsApp.</p></div><div class="sc"><span class="sn">3</span><div class="ti"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div><h3>Te asesoramos</h3><p>Confirmamos disponibilidad, te asesoramos y dejamos tus gafas listas.</p></div></div></div></section>
 
 <section class="alt" id="visitanos"><div class="wrap visit">
 <div><h2 style="text-align:left">Visítanos</h2><div class="rule" style="margin-left:0"></div>
@@ -306,6 +327,11 @@ document.getElementById("srch").oninput=e=>{QS=e.target.value.toLowerCase().trim
 document.getElementById("sort").onchange=e=>{SORT=e.target.value;render(CURF)};
 q(".cat").forEach((c,i)=>c.insertAdjacentHTML("afterbegin",`<img alt="" src="${svg(["round","square","aviator"][i])}">`));
 favUp();
+let lastY=scrollY;const hdr=document.querySelector("header");
+addEventListener("scroll",()=>{const y=scrollY;
+ if(nav.classList.contains("open")||y<80){hdr.classList.remove("hide");lastY=y;return}
+ if(y>lastY+4)hdr.classList.add("hide");else if(y<lastY-4)hdr.classList.remove("hide");
+ lastY=y},{passive:true});
 render("todos");
 </script>
 </body>
